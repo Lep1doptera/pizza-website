@@ -1,13 +1,10 @@
 "use client";
 import menu from "../components/food";
 import ProductCard from "../components/product-card";
-import  {useCart} from "../components/cart-context";
+import { useCart } from "../components/cart-context";
 
 export default function MenuPage() {
   const { onAdd } = useCart();
-
-  // console.log(cart)
-
   const mains = menu.find((category) => category.category === "mains");
   const pizza = menu.find((category) => category.category === "pizza");
   const dessert = menu.find((category) => category.category === "dessert");

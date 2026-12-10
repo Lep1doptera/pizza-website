@@ -14,20 +14,19 @@ type CartContextType = {
   onAdd: (newItems: CartItem[]) => void;
 };
 
-export const CartContext = createContext<CartContextType | undefined>(
-  undefined
-);
+export const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function CartProvider({children}: {
+  children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
 
   function onAdd(newItems: CartItem[]) {
     setCart((currentCart) => [...currentCart, ...newItems]);
   }
+
+  // onRemove
+
+  // onEdit
 
   return (
     <CartContext.Provider value={{ cart, onAdd }}>
@@ -36,13 +35,12 @@ export function CartProvider({
   );
 }
 
-// Custom hook to access the cart context
 export function useCart() {
-  const context = useContext(CartContext);
+  const contextCart = useContext(CartContext);
 
-  if (!context) {
+  if (!contextCart) {
     throw new Error("useCart must be used within a CartProvider");
   }
 
-  return context;
+  return contextCart;
 }
