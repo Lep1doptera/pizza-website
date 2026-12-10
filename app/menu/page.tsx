@@ -1,26 +1,19 @@
 "use client";
-import menu, { Category, MenuItem } from "../components/food";
+import menu from "../components/food";
 import ProductCard from "../components/product-card";
-import { useState } from "react";
-
-type CartItem = { name: string; cost: number; count: number; size?: string };
-type Cart = CartItem[];
+import  {useCart} from "../components/cart-context";
 
 export default function MenuPage() {
-  const [cart, setCart] = useState<Cart>([]);
+  const { onAdd } = useCart();
 
-  function onAdd(newItems: CartItem[]) {
-    const newCart = [...cart, ...newItems];
-    setCart(newCart);
-  }
-
-  console.log(cart);
+  // console.log(cart)
 
   const mains = menu.find((category) => category.category === "mains");
   const pizza = menu.find((category) => category.category === "pizza");
   const dessert = menu.find((category) => category.category === "dessert");
   const sides = menu.find((category) => category.category === "sides");
   const deals = menu.find((category) => category.category === "specials");
+
   return (
     <div>
       <div className="relative w-full h-30 flex items-center justify-center text-white text-2xl font-bold bg-blue-900">
