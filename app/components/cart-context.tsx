@@ -12,6 +12,7 @@ export type CartItem = {
 type CartContextType = {
   cart: CartItem[];
   onAdd: (newItems: CartItem[]) => void;
+  onRemove: (index: number) => void;
 };
 
 export const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -24,12 +25,14 @@ export function CartProvider({children}: {
     setCart((currentCart) => [...currentCart, ...newItems]);
   }
 
-  // onRemove
+  function onRemove(index: number) {
+   setCart((currentCart) => currentCart.filter((item, i) => i !== index));
+  } 
 
-  // onEdit
+// TODO: Edit with customs
 
   return (
-    <CartContext.Provider value={{ cart, onAdd }}>
+    <CartContext.Provider value={{ cart, onAdd, onRemove }}>
       {children}
     </CartContext.Provider>
   );
